@@ -19,6 +19,7 @@
     function closeIntro(){
       if(intro.classList.contains('exiting')) return;
       window.clearTimeout(timer); intro.classList.add('exiting'); body.classList.remove('intro-active');
+      try { if(window.location.hash){window.history.replaceState(null,'',window.location.pathname+window.location.search);} window.scrollTo(0,0); } catch(err) {}
       window.setTimeout(function(){html.classList.remove('intro-ready');},700);
     }
     try {
